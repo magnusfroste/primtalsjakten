@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Primtalsjakten – primtal, delbarhet, SGD och MGM</title>
+  <meta name="description" content="Utmaning i matte för åk 7–9: primtal, primtalsfaktorisering, delbarhetsregler och varför de fungerar, SGD och MGM, Euklides algoritm och varför primtalen aldrig tar slut.">
+  <meta name="skolappar:version" content="1.0.0">
+  <meta name="skolappar:updated" content="2026-12-04">
+  <meta name="theme-color" content="#1d4e5f">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="style.css">
+  <!-- Skolappar's snippet: anonymous counts of how the app is used, for its maker. Remove the line to opt out. -->
+  <script src="https://www.skolappar.org/kotten.js" defer></script>
+</head>
+<body>
+  <main id="app" class="app">
+    <!-- Top left is Kotten's (Skolappar's home button): the bar starts to the right of it (style.css, .bar) -->
+    <header class="bar">
+      <button class="back" id="back" type="button" hidden aria-label="Tillbaka till stationerna">‹ Stationer</button>
+      <span class="score" id="score" aria-live="polite">⭐ 0</span>
+      <button class="icon" id="sound" type="button" aria-label="Ljud på" aria-pressed="true">🔊</button>
+    </header>
+
+    <section class="screen" id="home">
+      <h1>Primtalsjakten</h1>
+      <p class="lead">Primtal, delbarhet, SGD och MGM – för dig som vill mer än vanliga uppgifter. Varje station börjar på åk 7-nivå och klättrar till <b>Kluring</b>.</p>
+      <div class="stations">
+        <button class="station" data-go="sall" type="button"><span class="emoji" aria-hidden="true">▦</span><b>Sållet</b><small>Eratosthenes såll – och varför √N räcker</small><em class="reach" id="reach-sall"></em><i id="star-sall"></i></button>
+        <button class="station" data-go="trad" type="button"><span class="emoji" aria-hidden="true">⑂</span><b>Faktorträdet</b><small>primtalsfaktorisering, potenser och delare</small><em class="reach" id="reach-trad"></em><i id="star-trad"></i></button>
+        <button class="station" data-go="siffra" type="button"><span class="emoji" aria-hidden="true">÷</span><b>Siffermaskinen</b><small>delbarhetsregler och varför de fungerar</small><em class="reach" id="reach-siffra"></em><i id="star-siffra"></i></button>
+        <button class="station" data-go="rekt" type="button"><span class="emoji" aria-hidden="true">▭</span><b>SGD och MGM</b><small>kakel, rytmer och Euklides algoritm</small><em class="reach" id="reach-rekt"></em><i id="star-rekt"></i></button>
+        <button class="station" data-go="bevis" type="button"><span class="emoji" aria-hidden="true">∞</span><b>Oändligt många</b><small>Euklides bevis och motexempel</small><em class="reach" id="reach-bevis"></em><i id="star-bevis"></i></button>
+        <button class="station" data-go="quiz" type="button"><span class="emoji" aria-hidden="true">★</span><b>Blandad utmaning</b><small>åtta uppgifter från alla stationer</small><em class="reach" id="reach-quiz"></em><i id="star-quiz"></i></button>
+      </div>
+      <div class="row homefoot">
+        <button class="ghost" data-go="info" type="button">För läraren</button>
+        <p class="fine">Gratis, utan konto och utan reklam. Ingenting om dig lämnar enheten.</p>
+      </div>
+    </section>
+
+    <!-- The stations: app.js builds the inside of each (level, progress, the task and the model) -->
+    <section class="screen st" id="sall" hidden data-title="Sållet"></section>
+    <section class="screen st" id="trad" hidden data-title="Faktorträdet"></section>
+    <section class="screen st" id="siffra" hidden data-title="Siffermaskinen"></section>
+    <section class="screen st" id="rekt" hidden data-title="SGD och MGM"></section>
+    <section class="screen st" id="bevis" hidden data-title="Oändligt många"></section>
+    <section class="screen st nomodel" id="quiz" hidden data-title="Blandad utmaning"></section>
+
+    <section class="screen" id="info" hidden>
+      <h2>För läraren</h2>
+      <div class="card infocard">
+        <p><b>Primtalsjakten</b> är för elever i åk 7–9 som tycker att de vanliga uppgifterna är för lätta. Varje station har en modell att utforska först och sedan sex uppgifter som klättrar från Nivå 1 (åk 7) via Nivå 2 (åk 8) och Nivå 3 (åk 9) till <b>Kluring</b> (en försmak av gymnasiet). Två missar i rad ger en lättare uppgift; ledtrådar finns i tre steg, och den som klarar sig utan ledtrådar får en extra stjärna.</p>
+        <h3>Det här tränar appen (Lgr22, matematik 7–9)</h3>
+        <ul class="lgr">
+          <li><b>MA.7-9.1.1</b> Reella tal och deras egenskaper samt talens användning i matematiska situationer. <span>– primtal, delbarhet, primtalsfaktorisering, SGD och MGM.</span></li>
+          <li><b>MA.7-9.1.4</b> Matematiska lagar och regler samt deras användning vid beräkningar med tal i bråk-, decimal- och potensform. <span>– potensform, förkortning av bråk med SGD, a · b = SGD · MGM.</span></li>
+          <li><b>MA.7-9.2.4</b> Mönster i talföljder och geometriska mönster samt hur de konstrueras, beskrivs och uttrycks generellt. <span>– sållets mönster, 6k ± 1, n² + n + 41 och luckor mellan primtal.</span></li>
+          <li><b>MA.7-9.6.1</b> Strategier för att lösa matematiska problem i olika situationer och inom olika ämnesområden samt värdering av valda strategier och metoder. <span>– motexempel, flera lösningsvägar, Euklides algoritm och bevis.</span></li>
+        </ul>
+        <h3>Så kan du använda den i en lektion</h3>
+        <ol>
+          <li>Visa en modell på tavlan (Sållet eller SGD och MGM) och låt klassen förutsäga svaret innan ni testar.</li>
+          <li>Eleverna arbetar i par med en station i 10–15 minuter; den som når Kluring förklarar sin lösning för en annan grupp.</li>
+          <li>Avsluta med en Utmaning, till exempel "hitta fem sammansatta tal i rad", och jämför de olika vägarna till svaret.</li>
+        </ol>
+        <p class="fine">Inget konto, ingen reklam. Stjärnor, nivåer och ljudval sparas bara på enheten.</p>
+      </div>
+    </section>
+  </main>
+  <script src="core.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
